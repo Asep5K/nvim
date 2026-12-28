@@ -1,9 +1,11 @@
 { lib, pkgs, ... }:
 {
   imports = [
+    ./formatter.nix
+    ./languages.nix
     ./lsp.nix
-    ./plugins
     ./mappings.nix
+    ./plugins
   ];
   vim = {
     syntaxHighlighting = true;
@@ -12,6 +14,8 @@
       tree-sitter
       ripgrep
       fzf
+      bat
+      jq
     ];
     luaConfigPost = ''
       vim.api.nvim_set_hl(0, "LineNr", { fg = "#cdd6f4" })
@@ -32,6 +36,7 @@
       style = "mocha";
     };
     opts = {
+      cmdheight = 0;
       tabstop = 2;
       shiftwidth = 2;
       expandtab = false;

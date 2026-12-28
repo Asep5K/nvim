@@ -72,7 +72,9 @@ Tambahkan repo ini sebagai flake input:
 flake.nix              # input & output package (nvf + flake-parts)
 modules/
   default.nix          # opsi umum, theme, clipboard, treesitter
-  lsp.nix              # LSP, formatter, modul bahasa
+  formatter.nix        # konfigurasi formatter conform-nvim
+  languages.nix        # modul bahasa, treesitter, format
+  lsp.nix              # server LSP & fitur LSP
   mappings.nix         # keymap insert mode
   plugins/
     default.nix        # daftar plugin utama
@@ -88,10 +90,10 @@ assets/main.png        # screenshot README
 ## Konfigurasi Utama
 
 - Theme `catppuccin` (style `mocha`), syntax highlighting, dan Treesitter aktif.
-- Opsi: `tabstop=2`, `shiftwidth=2`, `expandtab=false`, `list`, `cursorline`.
+- Opsi: `tabstop=2`, `shiftwidth=2`, `expandtab=false`, `list`, `cursorline`, `cmdheight=0`.
 - Clipboard memakai `wl-copy` (Wayland) dengan register `unnamedplus`.
 - `undoFile` aktif; LSP memakai `formatOnSave`, `trouble`, dan `inlayHints`.
-- Extra package: `tree-sitter`, `ripgrep`, `fzf`.
+- Extra package: `tree-sitter`, `ripgrep`, `fzf`, `bat`, `jq`.
 
 ## Plugin Utama
 
@@ -111,16 +113,21 @@ assets/main.png        # screenshot README
 
 ## LSP, Formatter, dan Bahasa
 
-| Bahasa | LSP | Formatter |
+| Bahasa / Format | LSP | Formatter |
 | --- | --- | --- |
+| C / C++ | `clangd` | `clang-format` |
+| Go | `gopls` | `gimports`, `gofmt` |
+| JSON | — | `deno`, `biome`, `jq` |
+| JSONC | — | `deno`, `biome` |
+| Rust | `rust-analyzer` | `rustfmt` |
 | Nix | `nixd` | `nixfmt` |
 | Python | `ty`, `ruff` | `ruff-fix`, `ruff` |
 | Bash / Zsh | modul bahasa aktif; `extraDiagnostics` untuk Bash | — |
-| Rust | modul bahasa aktif | — |
 | YAML | modul bahasa aktif | — |
 | Markdown | modul bahasa + `markview-nvim` | — |
 
-`enableTreesitter` dan `enableFormat` aktif secara global. Modul bahasa lain
+`enableTreesitter` dan `enableFormat` aktif secara global. Formatter `conform-nvim`
+dikonfigurasi untuk Nix, JSON/JSONC, C/C++, Rust, dan Go; modul bahasa lain
 memakai konfigurasi default dari nvf.
 
 ## Keybindings
