@@ -81,6 +81,7 @@ modules/
     alpha.nix          # dashboard
     fzf-lua.nix        # fuzzy finder
     hlchunk.nix        # highlight chunk/indent
+    mywpm.nix          # WPM tracker (mywpm.nvim)
     nvimTree.nix       # file tree
     terminal.nix       # terminal toggleterm
 test/                  # contoh file untuk uji bahasa
@@ -89,7 +90,7 @@ assets/main.png        # screenshot README
 
 ## Konfigurasi Utama
 
-- Theme `catppuccin` (style `mocha`), syntax highlighting, dan Treesitter aktif.
+- Theme `catppuccin` (style `mocha`, transparent), syntax highlighting, dan Treesitter aktif.
 - Opsi: `tabstop=2`, `shiftwidth=2`, `expandtab=false`, `list`, `cursorline`, `cmdheight=0`.
 - Clipboard memakai `wl-copy` (Wayland) dengan register `unnamedplus`.
 - `undoFile` aktif; LSP memakai `formatOnSave`, `trouble`, dan `inlayHints`.
@@ -109,7 +110,7 @@ assets/main.png        # screenshot README
 | Statusline & tabline | `lualine.nvim`, `nvim-bufferline.lua` |
 | Git | `gitsigns.nvim` |
 | UI | `which-key.nvim`, `indent-blankline`, `colorizer.nvim`, `highlight-undo`, `hlchunk.nvim`, `nvim-web-devicons` |
-| Lainnya | `yazi.nvim`, `cord-nvim`, `todo-comments.nvim`, `trouble.nvim` |
+| Lainnya | `yazi.nvim`, `cord-nvim`, `todo-comments.nvim`, `trouble.nvim`, `mywpm.nvim` |
 
 ## LSP, Formatter, dan Bahasa
 

@@ -4,6 +4,7 @@
     ./alpha.nix
     ./fzf-lua.nix
     ./hlchunk.nix
+    ./mywpm.nix
     ./nvimTree.nix
     ./terminal.nix
   ];
@@ -14,8 +15,10 @@
     statusline.lualine.enable = lib.mkDefault true;
     binds.whichKey.enable = lib.mkDefault true;
     utility.yazi-nvim.enable = lib.mkDefault true;
+    utility.mywpm.enable = lib.mkDefault true;
     git.gitsigns.enable = lib.mkDefault true;
     ui.colorizer.enable = lib.mkDefault true;
+    ui.hlchunk.enable = lib.mkDefault true;
 
     # autocompletions
     autocomplete.blink-cmp = {
