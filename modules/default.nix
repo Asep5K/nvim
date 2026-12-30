@@ -32,8 +32,14 @@
     # theme
     theme = {
       enable = true;
-      name = "catppuccin";
-      style = "mocha";
+      default = "catppuccin";
+      themes.catppuccin = {
+        enable = true;
+        setupOpts = {
+          style = "mocha";
+          transparent = true;
+        };
+      };
     };
     opts = {
       cmdheight = 0;
