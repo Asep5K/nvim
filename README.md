@@ -117,9 +117,10 @@ assets/main.png        # screenshot README
 | Bahasa / Format | LSP | Formatter |
 | --- | --- | --- |
 | C / C++ | `clangd` | `clang-format` |
-| Go | `gopls` | `gimports`, `gofmt` |
+| Go | `gopls` | `goimports`, `gofmt` |
 | JSON | — | `deno`, `biome`, `jq` |
 | JSONC | — | `deno`, `biome` |
+| Lua | `lua-language-server` | `stylua` |
 | Rust | `rust-analyzer` | `rustfmt` |
 | Nix | `nixd` | `nixfmt` |
 | Python | `ty`, `ruff` | `ruff-fix`, `ruff` |
@@ -128,8 +129,9 @@ assets/main.png        # screenshot README
 | Markdown | modul bahasa + `markview-nvim` | — |
 
 `enableTreesitter` dan `enableFormat` aktif secara global. Formatter `conform-nvim`
-dikonfigurasi untuk Nix, JSON/JSONC, C/C++, Rust, dan Go; modul bahasa lain
-memakai konfigurasi default dari nvf.
+dikonfigurasi untuk Nix, JSON/JSONC, C/C++, Rust, Go, dan Lua; modul bahasa lain
+memakai konfigurasi default dari nvf. Binary LSP/formatter tidak dibundel—pastikan
+tersedia di `PATH`.
 
 ## Keybindings
 

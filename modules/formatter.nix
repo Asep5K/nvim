@@ -17,8 +17,12 @@
       rust = [ "rustfmt" ];
 
       go = [
-        "gimports"
+        "goimports"
         "gofmt"
+      ];
+
+      lua = [
+        "stylua"
       ];
     };
   };
